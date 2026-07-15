@@ -1,0 +1,59 @@
+---
+output: pdf_document
+header-includes:
+  - \usepackage{amsmath}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, eval = TRUE, message=FALSE, warning=FALSE) 
+# when knitting for submission, change eval = FALSE to TRUE, so codes can be evaluated and present results.
+```
+  
+% Yuan Xie 3038930130  
+% MATH 128A Programming Assignment 2
+  
+% Problem 2: Fixed point, secant and Newton method (a)
+  
+$$Gravity = Buoyancy$$ 
+$$G = B$$
+
+$$G = m g = \rho V g = \rho \left(\frac{4}{3}\pi r^3\right) g = \frac{4}{3}\pi \rho g r^3 = \frac{4}{3}\pi \rho g$$
+
+
+\begin{align*}
+V_{hat} 
+&= \int_{0}^{2\pi} \int_{0}^{\arccos(1-h)} \int_{0}^{1} r^2 \sin\phi \, dr\, d\phi\, d\theta \\[6pt]
+&= \int_{0}^{2\pi} \int_{0}^{\arccos(1-h)} \left[ \frac{1}{3} r^3 \sin\phi \right]_{0}^{1} d\phi\, d\theta \\[6pt]
+&= \int_{0}^{\arccos(1-h)} \tfrac{2\pi}{3} \sin\phi \, d\phi \\[6pt]
+&= \left[ -\tfrac{2\pi}{3}\cos\phi \right]_{0}^{\arccos(1-h)}\\[6pt]
+&= -\tfrac{2\pi}{3}(1-h) + \tfrac{2\pi}{3}
+\end{align*}
+
+
+
+\begin{align*}
+V_{cone} 
+&= \tfrac{1}{3} \pi r^2 h\\[6pt]
+&= \tfrac{1}{3}\pi \bigl[1 - (1 - h)^2\bigr](1 - h)\\[6pt]
+&= \tfrac{1}{3}\pi (2h - h^2)(1 - h)\\[6pt]
+&= \tfrac{\pi}{3}(2h - 3h^2 + h^3)
+\end{align*}
+
+
+
+\begin{align*}
+\bigl[ -\tfrac{2\pi}{3}(1 - h) + \tfrac{2\pi}{3} - \tfrac{\pi}{3}(2h - 3h^2 + h^3) \bigr] \rho_{\text{water}} g 
+&= \tfrac{4}{3}\pi \rho g\\[6pt]
+-\tfrac{2\pi}{3}(1 - h) + \tfrac{2\pi}{3} - \tfrac{\pi}{3}(2h - 3h^2 + h^3)
+&= \tfrac{4}{3}\pi {\rho}\\[6pt]
+-2 + 2h + 2 - 2h + 3h^2 - h^3 
+&= 4\rho\\[6pt]
+h^3 - 3h^2 + 4\rho 
+&= 0
+\end{align*}
+
+
+
+
+
+
